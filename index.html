@@ -16,6 +16,21 @@
     <title>Línea Directa</title>
     <!-- v122: añadido Devocionario de opusdei.org como primera entrada fija de la Biblioteca. -->
     <!-- v126: añadidas novenas oficiales de Opus Dei a la pantalla de Novenas. -->
+    <!-- LD.127: audios integrados con botón desplegable común para Spotify y SoundCloud. -->
+    <!-- LD.141: corregido título del reproductor de Hakuna Group Music en Banda sonora. -->
+    <!-- LD.140: Textos para la vida interior movido desde Lectura espiritual a Oración mental de la tarde. -->
+    <!-- LD.142: corregido scroll en páginas largas añadiendo min-height:0 al contenedor flexible. -->
+    <!-- LD.139: movidas Normas de siempre al Examen general y añadidas notas de noche con Acto de contrición. -->
+    <!-- LD.135: añadida sección Redes sociales con perfil del Sagrado Corazón de Jesús en Instagram. -->
+    <!-- LD.136: añadido perfil Se buscan rebeldes en Redes sociales. -->
+    <!-- LD.137: añadido perfil UniCatólicos España en Redes sociales. -->
+    <!-- LD.133: botón rojo Volver a la portada al final de Hoy, Círculo y Charla. -->
+    <!-- LD.134: ajuste de próximo retiro mensual y aviso en portada durante los 5 días previos. -->
+    <!-- LD.132: el Plan de vida muestra el examen particular vigente traído de la última charla guardada. -->
+    <!-- LD.130: gestión de historial de charlas: ver, usar como última, eliminar y evitar duplicados. -->
+    <!-- LD.131: el examen particular vigente sale de la última charla guardada. -->
+    <!-- LD.128: mejora Charla: consejos recibidos más cómodos, autoguardado e historial visible. -->
+    <!-- LD.129: el cuadro de mandos de Charla permite elegir manualmente desde qué día analizar. -->
     <style>
       :root {
         --black: #000;
@@ -69,6 +84,7 @@
       }
       .content {
         flex: 1;
+        min-height: 0;
         overflow-y: auto;
         overflow-x: hidden;
         scrollbar-width: none;
@@ -1035,6 +1051,141 @@
         font-weight: 700;
       }
 
+      .reflection-note-box {
+        padding: 0 14px 14px 50px;
+        border-bottom: 1px solid var(--line);
+      }
+      .reflection-note-box .reflection-title {
+        color: var(--red);
+        text-transform: uppercase;
+        letter-spacing: .1em;
+        font-size: 11px;
+        font-weight: 800;
+        margin-bottom: 7px;
+      }
+      .reflection-note-box textarea {
+        min-height: 110px;
+      }
+      .reflection-note-status {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .night-norms-box {
+        padding: 0 14px 14px 50px;
+        border-bottom: 1px solid var(--line);
+      }
+      .night-norms-box .list {
+        margin: 0;
+      }
+      .contrition-box {
+        padding: 0 14px 14px 50px;
+        border-bottom: 1px solid var(--line);
+      }
+      .contrition-box .plan-prayer {
+        margin-top: 0;
+      }
+      .reflection-history-item {
+        padding: 11px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .reflection-history-item:last-child {
+        border-bottom: 0;
+      }
+      .reflection-history-date {
+        color: var(--red);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+      .reflection-history-label {
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+      .reflection-history-text {
+        color: var(--soft);
+        font-size: 14px;
+        line-height: 1.42;
+        white-space: pre-wrap;
+        margin-top: 4px;
+      }
+
+
+      .talk-advice-box {
+        min-height: 170px;
+        font-size: 16px;
+        line-height: 1.45;
+      }
+      .talk-advice-box:focus,
+      #talkNotes:focus,
+      #newPurpose:focus {
+        border-color: var(--red);
+      }
+      .talk-status {
+        min-height: 18px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+        margin: -4px 16px 8px;
+      }
+      .talk-status.ok {
+        color: var(--red);
+        font-weight: 700;
+      }
+      .talk-history-item {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .talk-history-item:last-child {
+        border-bottom: 0;
+      }
+      .talk-history-title {
+        color: var(--white);
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .talk-history-detail {
+        color: var(--soft);
+        font-size: 14px;
+        line-height: 1.42;
+        margin-top: 6px;
+        white-space: pre-wrap;
+      }
+      .talk-history-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin-top: 10px;
+      }
+      .talk-history-actions button {
+        min-height: 36px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .talk-history-actions button.primary {
+        background: var(--red);
+        border-color: var(--red);
+        color: var(--white);
+      }
+      .talk-history-actions button.light {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--red);
+      }
+      .talk-history-empty {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
       /* CÍRCULO */
       .step-nav {
         display: flex;
@@ -1424,6 +1575,39 @@
         border: 1px solid var(--line);
         background: transparent;
       }
+      .resource-audio-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border-radius: 10px;
+        padding: 8px 10px;
+        font-size: 13px;
+        font-weight: 700;
+        border: 1px solid var(--line);
+        background: #0f0f0f;
+        color: var(--white);
+      }
+      .resource-audio-btn span {
+        color: var(--red);
+      }
+      .resource-audio-btn:active {
+        background: #181818;
+      }
+      .resource-audio-panel {
+        display: none;
+        margin-top: 10px;
+      }
+      .resource-audio-panel.open {
+        display: block;
+      }
+      .resource-audio-panel iframe {
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        display: block;
+        background: var(--black);
+      }
 
       .section-title.mini {
         padding-top: 18px;
@@ -1648,6 +1832,10 @@
             <div><strong>Banda sonora</strong><span>Audios, música y podcasts</span></div>
             <em>♪</em>
           </button>
+          <button class="folder-action" type="button" data-page="redes-sociales">
+            <div><strong>Redes sociales</strong><span>Perfiles y publicaciones para seguir</span></div>
+            <em>@</em>
+          </button>
           <div class="home-grid">
             <button type="button" data-page="hoy">Hoy</button>
             <button type="button" data-page="circulo">Círculo</button>
@@ -1715,8 +1903,9 @@
             <span>Completadas</span><strong id="planProgress">0 / 0</strong>
           </div>
           <div id="planBlock"></div>
-          <div class="section-title">Normas de hoy</div>
-          <div class="list" id="normsBlock"></div>
+          <div class="actions bottom-home-action">
+            <button class="action primary" type="button" data-page="portada">Volver a la portada</button>
+          </div>
         </section>
 
         <section class="page" id="page-circulo" aria-label="Círculo">
@@ -1726,6 +1915,9 @@
             <p>Guía paso a paso, con notas e historial.</p>
           </div>
           <div id="circleContent"><div class="card"><div class="sub">Cargando círculo…</div></div></div>
+          <div class="actions bottom-home-action">
+            <button class="action primary" type="button" data-page="portada">Volver a la portada</button>
+          </div>
         </section>
 
         <section class="page" id="page-charla" aria-label="Charla">
@@ -1801,13 +1993,25 @@
             <div class="summary-box" id="talkSummary">—</div>
           </div>
 
+          <div class="section-title">Propósitos, afectos e inspiraciones <span class="saxum">saxum</span></div>
+          <div class="card" id="reflectionHistory">—</div>
+
           <div class="section-title">Consejos recibidos <span class="saxum">saxum</span></div>
           <div class="card">
             <textarea
               id="talkAdvice"
+              class="talk-advice-box"
+              autocomplete="off"
+              autocapitalize="sentences"
+              spellcheck="true"
               placeholder="Después de la charla: luces recibidas, consejo concreto y materia para llevar a la oración..."
             ></textarea>
           </div>
+
+          <div class="talk-status" id="talkSaveStatus"></div>
+
+          <div class="section-title">Últimas charlas guardadas <span class="saxum">saxum</span></div>
+          <div class="card" id="talkHistory">—</div>
 
           <div class="actions">
             <button class="action" type="button" id="saveTalk">
@@ -1816,6 +2020,9 @@
             <button class="action primary" type="button" id="completeTalk">
               Marcar charla como realizada
             </button>
+          </div>
+          <div class="actions bottom-home-action">
+            <button class="action primary" type="button" data-page="portada">Volver a la portada</button>
           </div>
         </section>
 
@@ -1858,7 +2065,13 @@
           <div class="card">
             <h2>Audio para hacer oración</h2>
             <p class="small">Recurso de Spotify para sentarse a hacer oración mental.</p>
-            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/show/5RMEGzbevchHA9i6bD3hbg?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <div class="resource-actions">
+              <button type="button" class="resource-audio-btn" data-resource-audio-toggle="oracion-manana-banda"><span>▶</span>Escuchar en Spotify</button>
+              <a class="resource-open" href="https://open.spotify.com/show/5RMEGzbevchHA9i6bD3hbg" target="_blank" rel="noopener">Abrir</a>
+            </div>
+            <div class="resource-audio-panel" id="resource-audio-oracion-manana-banda">
+              <iframe data-src="https://open.spotify.com/embed/show/5RMEGzbevchHA9i6bD3hbg?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Audio para hacer oración"></iframe>
+            </div>
           </div>
           <div class="resource-grid">
             <article class="resource-card">
@@ -1899,7 +2112,13 @@
           <div class="card">
             <h2>Audio para hacer la oración de la tarde</h2>
             <p class="small">Recurso de Spotify para escuchar y rezar por la tarde.</p>
-            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/show/2gubyRehaZ5cmbJxlAedkd?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <div class="resource-actions">
+              <button type="button" class="resource-audio-btn" data-resource-audio-toggle="oracion-tarde-banda"><span>▶</span>Escuchar en Spotify</button>
+              <a class="resource-open" href="https://open.spotify.com/show/2gubyRehaZ5cmbJxlAedkd" target="_blank" rel="noopener">Abrir</a>
+            </div>
+            <div class="resource-audio-panel" id="resource-audio-oracion-tarde-banda">
+              <iframe data-src="https://open.spotify.com/embed/show/2gubyRehaZ5cmbJxlAedkd?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Audio para hacer la oración de la tarde"></iframe>
+            </div>
           </div>
 
           <div class="section-title">03 · San Josemaría</div>
@@ -1929,18 +2148,24 @@
               </div>
             </article>
             <article class="resource-card">
-              <div class="resource-cover"><span>SJ</span></div>
+              <div class="resource-cover"><span>HG</span></div>
               <div>
-                <div class="resource-title">San Josemaría en Spotify</div>
-                <div class="resource-meta">Spotify · Artista/canal · San Josemaría</div>
+                <div class="resource-title">Hakuna Group Music en Spotify</div>
+                <div class="resource-meta">Spotify · Música · Hakuna Group Music</div>
                 <div class="resource-actions"><a class="resource-open" href="https://open.spotify.com/artist/7Lemn0MD6Cb2QfmeZJ5BwS" target="_blank" rel="noopener">Abrir</a></div>
               </div>
             </article>
             <article class="resource-card spotify-embed-card">
               <div>
-                <div class="resource-title">Reproductor de San Josemaría</div>
-                <div class="resource-meta">Spotify · Canal integrado</div>
-                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/7Lemn0MD6Cb2QfmeZJ5BwS?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                <div class="resource-title">Reproductor de Hakuna Group Music</div>
+                <div class="resource-meta">Spotify · Hakuna Group Music · Canal integrado</div>
+                <div class="resource-actions">
+                  <button type="button" class="resource-audio-btn" data-resource-audio-toggle="san-josemaria-canal"><span>▶</span>Escuchar en Spotify</button>
+                  <a class="resource-open" href="https://open.spotify.com/artist/7Lemn0MD6Cb2QfmeZJ5BwS" target="_blank" rel="noopener">Abrir</a>
+                </div>
+                <div class="resource-audio-panel" id="resource-audio-san-josemaria-canal">
+                  <iframe data-src="https://open.spotify.com/embed/artist/7Lemn0MD6Cb2QfmeZJ5BwS?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Reproductor de Hakuna Group Music"></iframe>
+                </div>
               </div>
             </article>
           </div>
@@ -2228,6 +2453,28 @@
                 <div class="resource-actions"><a class="resource-open" href="https://soundcloud.com/opusdei-english" target="_blank" rel="noopener">Abrir</a></div>
               </div>
             </article>
+
+            <article class="resource-card">
+              <div class="resource-cover"><span>IG</span></div>
+              <div>
+                <div class="resource-title">Se buscan rebeldes</div>
+                <div class="resource-meta">Instagram · Apostolado · Perfil recomendado</div>
+                <div class="resource-actions">
+                  <a class="resource-open" href="https://www.instagram.com/sebuscanrebeldes/" target="_blank" rel="noopener">Abrir Instagram</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="resource-card">
+              <div class="resource-cover"><span>IG</span></div>
+              <div>
+                <div class="resource-title">UniCatólicos España</div>
+                <div class="resource-meta">Instagram · Universitarios católicos · Perfil recomendado</div>
+                <div class="resource-actions">
+                  <a class="resource-open" href="https://www.instagram.com/unicatolicos_es/" target="_blank" rel="noopener">Abrir Instagram</a>
+                </div>
+              </div>
+            </article>
           </div>
 
           <div class="card">
@@ -2236,6 +2483,38 @@
           <div class="actions">
             <button class="action" type="button" data-page="portada">
               Volver a portada
+            </button>
+          </div>
+        </section>
+
+
+        <section class="page" id="page-redes-sociales" aria-label="Redes sociales">
+          <button class="back-home" type="button" data-page="portada">‹ Portada</button>
+          <div class="header">
+            <h1>Redes sociales</h1>
+            <p>Perfiles y publicaciones recomendadas. Se abren fuera de la app para que funcionen siempre bien.</p>
+          </div>
+
+          <div class="section-title">Instagram</div>
+          <div class="resource-grid">
+            <article class="resource-card">
+              <div class="resource-cover"><span>IG</span></div>
+              <div>
+                <div class="resource-title">Sagrado Corazón de Jesús</div>
+                <div class="resource-meta">Instagram · Devoción · Perfil recomendado</div>
+                <div class="resource-actions">
+                  <a class="resource-open" href="https://www.instagram.com/jesus.sagrado.corazon/" target="_blank" rel="noopener">Abrir Instagram</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="card">
+            <p class="small">Criterio: aquí van enlaces a redes sociales. No se incrustan publicaciones de Instagram para evitar fallos por cookies, permisos o cambios de la plataforma.</p>
+          </div>
+          <div class="actions">
+            <button class="action primary" type="button" data-page="portada">
+              Volver a la portada
             </button>
           </div>
         </section>
@@ -2313,6 +2592,16 @@
               ><select id="setSpiritualBook"></select
             ></label>
             <p class="small">Este libro aparecerá en Lectura espiritual, dentro del apartado Libro espiritual.</p>
+          </div>
+          <div class="section-title">Retiro mensual</div>
+          <div class="card form-stack">
+            <label
+              ><span>Fecha del próximo retiro mensual</span
+              ><input class="input" id="setMonthlyRetreatDate" type="date"
+            /></label>
+            <p class="small">
+              Durante los cinco días previos aparecerá un aviso en la portada.
+            </p>
           </div>
           <div class="section-title">Charla fraterna</div>
           <div class="card form-stack">
@@ -3325,7 +3614,7 @@
         pages: ["portada", "novena", "hoy", "circulo", "charla", "biblioteca", "banda-sonora", "ajustes"],
         nav: { hoy: "nav-hoy", circulo: "nav-circulo", charla: "nav-charla" },
         storeKey: "linea_directa_v14",
-        version: "v122",
+        version: "LD.138",
         days: [
           "Domingo",
           "Lunes",
@@ -3660,7 +3949,11 @@
             draftPurpose: "",
             advice: "",
             lastCompleted: "",
+            dashboardStart: "",
             history: [],
+          },
+          monthlyRetreat: {
+            date: "",
           },
           novena: {
             id: "",
@@ -3722,6 +4015,7 @@
             },
             schedule: { ...base.schedule, ...(saved.schedule || {}) },
             talk: { ...base.talk, ...(saved.talk || {}) },
+            monthlyRetreat: { ...base.monthlyRetreat, ...(saved.monthlyRetreat || {}) },
             novena: { ...base.novena, ...(saved.novena || {}), done: (saved.novena && saved.novena.done && typeof saved.novena.done === "object") ? saved.novena.done : {} },
             circle: {
               ...base.circle,
@@ -3824,6 +4118,12 @@
         const phone = normalizeWhatsappPhone(data.talk?.phone || "");
         return phone ? "https://wa.me/" + phone + "?text=" + text : "https://wa.me/?text=" + text;
       }
+      function daysUntilISO(iso) {
+        const target = parseIsoDate(iso);
+        const today = parseIsoDate(todayISO());
+        if (!target || !today) return null;
+        return Math.round((target.getTime() - today.getTime()) / 86400000);
+      }
       function renderHomeExtras(data) {
         const todayDow = new Date().getDay();
         const tomorrow = new Date();
@@ -3835,6 +4135,15 @@
         blocks.push(
           `<div class="card"><div class="kicker">${concept("Intención de hoy")}</div><div class="main">${escapeHtml(data.intentions[todayDow] || "Sin intención configurada")}</div><div class="sub">San Josemaría ${saxum("san-josemaria")}: ${escapeHtml(APP.weeklyDedications[todayDow])}</div></div>`,
         );
+
+        const retreatDate = data.monthlyRetreat?.date || "";
+        const retreatDays = daysUntilISO(retreatDate);
+        if (retreatDate && retreatDays !== null && retreatDays >= 0 && retreatDays <= 5) {
+          const dayText = retreatDays === 0 ? "Hoy" : "El próximo " + formatDateLong(retreatDate);
+          blocks.push(
+            `<div class="card notice"><div class="kicker">${concept("Retiro mensual", "retiro")}</div><div class="main">${escapeHtml(dayText)} tienes retiro mensual.</div><div class="sub">¿Con quién vas a ir?</div></div>`,
+          );
+        }
 
         const tomorrowNotices = [];
         if (String(data.assignedDays.circle) === tomorrowDow)
@@ -4127,6 +4436,7 @@
         data.novena = defaultData().novena;
         saveData(data);
         render();
+        setTalkSaveStatus("Charla guardada en el historial.");
       }
       function renderTodayHeader() {
         const d = new Date();
@@ -4333,7 +4643,12 @@
           isReginaCoeli(date) ? "Regina Coeli" : "Ángelus",
         );
         add(data.schedule.visit, "visit", "Visita al Santísimo");
-        add("midday", "particular-exam", "Examen particular");
+        add(
+          "midday",
+          "particular-exam",
+          "Examen particular",
+          currentExamenParticular(data) || "Sin examen particular guardado",
+        );
         add(
           "afternoon",
           "rosary-contemplate-yesterday",
@@ -4577,6 +4892,9 @@
           html: `<p class="rubric">Al comenzar</p>
             <p>Por la señal de la Santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro. En el nombre del Padre y del Hijo y del Espíritu Santo. Amén.</p>
             <p>Señor mío y Dios mío: creo firmemente que estás aquí, que me ves, que me oyes. Te adoro con profunda reverencia. Te pido perdón de mis pecados y gracia para hacer con fruto este rato de oración. Madre mía Inmaculada, San José, mi padre y señor, Ángel de mi guarda: interceded por mí.</p>
+            <div class="plan-prayer-title" style="margin-top:18px;">Textos para la vida interior</div>
+            <p>Selección de textos breves para alimentar la oración mental de la tarde.</p>
+            <div class="resource-actions" style="margin-top:10px;"><a class="resource-open" href="https://opusdei.org/es-es/page/textos-para-la-vida-interior/" target="_blank" rel="noopener">Abrir textos para la vida interior</a></div>
             <p class="rubric">Al terminar</p>
             <p>Te doy gracias, Dios mío, por los buenos propósitos, afectos e inspiraciones que me has comunicado en esta meditación. Te pido ayuda para ponerlos por obra. Madre mía Inmaculada, San José, mi padre y señor, Ángel de mi guarda: interceded por mí.</p>`,
         },
@@ -4994,9 +5312,6 @@
               ${book?.note ? `<p class="small">${escapeHtml(book.note)}</p>` : ""}
               <div class="resource-actions" style="margin-top:10px;"><button type="button" class="resource-open" data-open-spiritual-book>Abrir libro espiritual</button></div>
               <p class="small" style="margin-top:10px;">Puedes cambiar este libro en Ajustes.</p>
-              <div class="plan-prayer-title" style="margin-top:18px;">Textos para la vida interior</div>
-              <p>Selección de textos breves para alimentar la oración y la lectura espiritual.</p>
-              <div class="resource-actions" style="margin-top:10px;"><a class="resource-open" href="https://opusdei.org/es-es/page/textos-para-la-vida-interior/" target="_blank" rel="noopener">Abrir textos para la vida interior</a></div>
             </div>
           </div>
         </div>`;
@@ -5037,11 +5352,106 @@
       }
 
 
+      function reflectionStoreKey(iso = todayISO()) {
+        return "linea_directa_reflection_" + iso;
+      }
+      function reflectionLabel(period) {
+        if (period === "night") return "Noche";
+        return period === "afternoon" ? "Oración mental de la tarde" : "Oración mental de la mañana";
+      }
+      function reflectionPeriodFromPlanId(id) {
+        if (id === "mental-prayer-afternoon") return "afternoon";
+        if (id === "mental-prayer-morning") return "morning";
+        if (id === "general-exam") return "night";
+        return "";
+      }
+      function loadReflectionNotes(iso = todayISO()) {
+        const notes = readJson(reflectionStoreKey(iso), { morning: "", afternoon: "", night: "" });
+        return { morning: notes.morning || "", afternoon: notes.afternoon || "", night: notes.night || "" };
+      }
+      function saveReflectionNote(period, value, iso = todayISO()) {
+        if (!["morning", "afternoon", "night"].includes(period)) return;
+        const notes = loadReflectionNotes(iso);
+        notes[period] = value || "";
+        writeJson(reflectionStoreKey(iso), notes);
+        const status = document.querySelector(`[data-reflection-status="${period}"]`);
+        if (status) {
+          status.textContent = "Guardado";
+          clearTimeout(saveReflectionNote._timers?.[period]);
+          saveReflectionNote._timers = saveReflectionNote._timers || {};
+          saveReflectionNote._timers[period] = setTimeout(() => {
+            const current = document.querySelector(`[data-reflection-status="${period}"]`);
+            if (current) current.textContent = "Se guarda automáticamente en este móvil.";
+          }, 1200);
+        }
+      }
+      function contritionHtml() {
+        return `<div class="contrition-box"><div class="plan-prayer"><div class="plan-prayer-title">Acto de contrición</div>
+          <p>Señor mío Jesucristo, Dios y hombre verdadero, Creador, Padre y Redentor mío: por ser Vos quien sois, Bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón haberos ofendido. También me pesa que podéis castigarme con las penas del infierno. Ayudado de vuestra divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuera impuesta. Amén.</p>
+        </div></div>`;
+      }
+      function nightNormsHtml() {
+        return `<div class="night-norms-box"><div class="reflection-title">Normas de siempre</div><div class="list" id="normsBlockNight">${normsHtml()}</div></div>`;
+      }
+      function planReflectionHtml(item) {
+        const period = reflectionPeriodFromPlanId(item.id);
+        if (!period) return "";
+        const notes = loadReflectionNotes();
+        const value = notes[period] || "";
+        const noteBox = `<div class="reflection-note-box">
+          <div class="reflection-title">Propósitos, afectos e inspiraciones</div>
+          <textarea data-reflection-note="${period}" autocomplete="off" autocapitalize="sentences" spellcheck="true" placeholder="Anota aquí lo que Dios te haya hecho ver: un propósito concreto, un afecto, una luz o una inspiración...">${escapeHtml(value)}</textarea>
+          <div class="reflection-note-status" data-reflection-status="${period}">Se guarda automáticamente en este móvil.</div>
+        </div>`;
+        if (period === "night") return nightNormsHtml() + noteBox + contritionHtml();
+        return noteBox;
+      }
+      function reflectionHistory(days = 30) {
+        const rows = [];
+        for (let i = days - 1; i >= 0; i -= 1) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const iso = d.toISOString().slice(0, 10);
+          const notes = loadReflectionNotes(iso);
+          if ((notes.morning || "").trim() || (notes.afternoon || "").trim() || (notes.night || "").trim()) {
+            rows.push({ iso, morning: notes.morning || "", afternoon: notes.afternoon || "", night: notes.night || "" });
+          }
+        }
+        return rows.reverse();
+      }
+      function renderReflectionHistory() {
+        const box = $("reflectionHistory");
+        if (!box) return;
+        const rows = reflectionHistory(30);
+        if (!rows.length) {
+          box.innerHTML = '<div class="small">Todavía no hay propósitos, afectos o inspiraciones guardados en los últimos 30 días.</div>';
+          return;
+        }
+        box.innerHTML = rows.map((row) => {
+          const parts = [`<div class="reflection-history-date">${escapeHtml(prettyIsoDate(row.iso))}</div>`];
+          if ((row.morning || "").trim()) {
+            parts.push(`<div class="reflection-history-label">Mañana</div><div class="reflection-history-text">${escapeHtml(row.morning.trim())}</div>`);
+          }
+          if ((row.afternoon || "").trim()) {
+            parts.push(`<div class="reflection-history-label">Tarde</div><div class="reflection-history-text">${escapeHtml(row.afternoon.trim())}</div>`);
+          }
+          if ((row.night || "").trim()) {
+            parts.push(`<div class="reflection-history-label">Noche</div><div class="reflection-history-text">${escapeHtml(row.night.trim())}</div>`);
+          }
+          return `<div class="reflection-history-item">${parts.join("")}</div>`;
+        }).join("");
+      }
+
       const DAILY_AUDIO = {
         "mental-prayer-morning": {
           title: "Diez minutos con Jesús",
           label: "Escuchar Diez minutos con Jesús",
           embed: "https://open.spotify.com/embed/show/7LonKVvfQIsCp45TM58h7y?utm_source=generator",
+        },
+        "mental-prayer-afternoon": {
+          title: "Para rezar y dialogar con Dios",
+          label: "Escuchar oración de la tarde",
+          embed: "https://open.spotify.com/embed/show/2gubyRehaZ5cmbJxlAedkd?utm_source=generator",
         },
         rosary: {
           title: "Santo Rosario",
@@ -5064,6 +5474,63 @@
           iframe.src = iframe.dataset.src;
         }
       }
+      function audioEmbedUrlFromUrl(url) {
+        try {
+          const source = new URL(String(url || ""));
+          const host = source.hostname.toLowerCase();
+          if (host.includes("open.spotify.com")) {
+            const path = source.pathname.replace(/^\/intl-[a-z-]+/, "");
+            if (path.startsWith("/embed/")) return source.href;
+            if (/^\/(show|playlist|artist|album|track)\//.test(path)) {
+              return "https://open.spotify.com/embed" + path + "?utm_source=generator";
+            }
+          }
+          if (host.includes("soundcloud.com")) {
+            return "https://w.soundcloud.com/player/?url=" + encodeURIComponent(source.href) + "&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+          }
+        } catch {
+          return "";
+        }
+        return "";
+      }
+      function toggleResourceAudio(id) {
+        const panel = $("resource-audio-" + id);
+        if (!panel) return;
+        panel.classList.toggle("open");
+        const iframe = panel.querySelector("iframe[data-src]");
+        if (panel.classList.contains("open") && iframe && !iframe.src) {
+          iframe.src = iframe.dataset.src;
+        }
+      }
+      function prepareIntegratedAudioCards(root = document) {
+        const actions = root.querySelectorAll(".resource-actions");
+        actions.forEach((box, index) => {
+          if (box.dataset.audioPrepared === "1") return;
+          const link = box.querySelector("a.resource-open[href]");
+          if (!link) return;
+          const embed = audioEmbedUrlFromUrl(link.href);
+          if (!embed) return;
+          const card = box.closest(".resource-card, .card") || box.parentElement;
+          const title = card?.querySelector(".resource-title, h2")?.textContent?.trim() || "Audio";
+          const id = "auto-" + index + "-" + Math.abs(Array.from(link.href).reduce((acc, ch) => ((acc << 5) - acc + ch.charCodeAt(0)) | 0, 0));
+          if (box.querySelector("[data-resource-audio-toggle]")) {
+            box.dataset.audioPrepared = "1";
+            return;
+          }
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "resource-audio-btn";
+          button.dataset.resourceAudioToggle = id;
+          button.innerHTML = "<span>▶</span>Escuchar";
+          box.insertBefore(button, link);
+          const panel = document.createElement("div");
+          panel.className = "resource-audio-panel";
+          panel.id = "resource-audio-" + id;
+          panel.innerHTML = `<iframe data-src="${escapeHtml(embed)}" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="${escapeHtml(title)}"></iframe>`;
+          box.insertAdjacentElement("afterend", panel);
+          box.dataset.audioPrepared = "1";
+        });
+      }
       function renderPlan(data) {
         const saved = readJson(planStoreKey(), {});
         const blocks = planItems(data);
@@ -5077,7 +5544,7 @@
               .map((item) => {
                 const isDone = !!saved[item.id];
                 if (isDone) done += 1;
-                return `<div class="item ${isDone ? "done" : ""}" data-plan="${item.id}"><div class="check">✓</div><div><div class="item-title">${concept(item.title, item.id)}</div>${item.sub ? `<div class="item-sub">${escapeHtml(item.sub)}</div>` : ""}</div></div>${planPrayerHtml(item)}${planAudioHtml(item)}`;
+                return `<div class="item ${isDone ? "done" : ""}" data-plan="${item.id}"><div class="check">✓</div><div><div class="item-title">${concept(item.title, item.id)}</div>${item.sub ? `<div class="item-sub">${escapeHtml(item.sub)}</div>` : ""}</div></div>${planPrayerHtml(item)}${planAudioHtml(item)}${planReflectionHtml(item)}`;
               })
               .join("");
             return `${sectionTitle(APP.blocks[block], block)}<div class="list">${rows}</div>`;
@@ -5092,14 +5559,20 @@
         writeJson(planStoreKey(), saved);
         render();
       }
-      function renderNorms() {
+      function normsHtml() {
         const saved = readJson(normStoreKey(), {});
-        $("normsBlock").innerHTML = APP.norms
+        return APP.norms
           .map((norm) => {
             const current = saved[norm] || "";
             return `<div class="norma-row"><div class="norma-name">${concept(norm)}</div><div class="norma-options">${["Bien", "Regular", "Mal"].map((v) => `<button type="button" class="${current === v ? "active" : ""}" data-norm="${escapeHtml(norm)}" data-value="${v}">${v}</button>`).join("")}</div></div>`;
           })
           .join("");
+      }
+      function renderNorms() {
+        const legacy = $("normsBlock");
+        if (legacy) legacy.innerHTML = normsHtml();
+        const night = $("normsBlockNight");
+        if (night) night.innerHTML = normsHtml();
       }
       function setNorm(norm, value) {
         const saved = readJson(normStoreKey(), {});
@@ -5158,6 +5631,7 @@
         $("setTalkPhone").value = data.talk.phone || "";
         $("setTalkPlace").value = data.talk.place || "";
         $("setTalkDate").value = data.talk.date || "";
+        if ($("setMonthlyRetreatDate")) $("setMonthlyRetreatDate").value = data.monthlyRetreat?.date || "";
       }
       function collectSettings() {
         const data = loadData();
@@ -5184,6 +5658,10 @@
           phone: $("setTalkPhone").value,
           place: $("setTalkPlace").value,
           date: $("setTalkDate").value,
+        };
+        data.monthlyRetreat = {
+          ...(data.monthlyRetreat || {}),
+          date: $("setMonthlyRetreatDate")?.value || "",
         };
         saveData(data);
         render();
@@ -5821,20 +6299,40 @@
         }
         return out;
       }
-      function talkPeriodDates(data) {
+      function defaultTalkDashboardStart(data) {
         const end = todayISO();
         let start = "";
-        let label = "";
         if (data.talk.lastCompleted) {
           start = isoAddDays(data.talk.lastCompleted, 1);
           if (parseIsoDate(start) > parseIsoDate(end)) start = end;
-          label = "Desde " + prettyIsoDate(start);
         } else {
-          const dates = recentDates(15);
-          start = dates[0];
-          label = "Últimos 15 días";
+          start = recentDates(15)[0];
         }
+        return start;
+      }
+      function talkPeriodDates(data) {
+        const end = todayISO();
+        let start = data.talk.dashboardStart || defaultTalkDashboardStart(data);
+        if (!parseIsoDate(start)) start = defaultTalkDashboardStart(data);
+        if (parseIsoDate(start) > parseIsoDate(end)) start = end;
+        const label = "Desde " + prettyIsoDate(start);
         return { dates: datesBetween(start, end), label, start, end };
+      }
+      function setTalkDashboardStart(value) {
+        const data = loadData();
+        if (!parseIsoDate(value)) return;
+        const today = todayISO();
+        data.talk.dashboardStart = parseIsoDate(value) > parseIsoDate(today) ? today : value;
+        saveData(data);
+        renderTalkDashboard(data);
+        renderHome(data);
+      }
+      function resetTalkDashboardStart() {
+        const data = loadData();
+        data.talk.dashboardStart = "";
+        saveData(data);
+        renderTalkDashboard(data);
+        renderHome(data);
       }
       function analyzeSinceLastTalk(data) {
         const period = talkPeriodDates(data);
@@ -5935,6 +6433,17 @@
               .join("")
           : '<div class="weak-detail">No hay alertas suficientes todavía. Sigue registrando datos.</div>';
         $("talkDashboard").innerHTML = `
+    <div class="form-stack" style="margin-bottom:12px;">
+      <label>
+        <span>Analizar desde</span>
+        <input class="input" type="date" id="talkDashboardStart" value="${escapeHtml(a.period.start)}" max="${todayISO()}" />
+      </label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="action primary" type="button" id="talkDashboardApply" style="margin:0;">Aplicar fecha</button>
+        <button class="action" type="button" id="talkDashboardReset" style="margin:0;">Auto</button>
+      </div>
+      <div class="small">El cuadro analiza desde esa fecha hasta hoy. En Auto usa el día posterior a la última charla realizada.</div>
+    </div>
     <div class="dashboard-stats">
       <div class="stat-box"><div class="stat-label">Periodo</div><div class="stat-value">${escapeHtml(a.period.label)}</div></div>
       <div class="stat-box"><div class="stat-label">Días analizados</div><div class="stat-value">${a.period.dates.length}</div></div>
@@ -5948,6 +6457,14 @@
     <div class="dash-title">Alertas discretas</div>
     <div class="card alert-box" style="margin:0;">${alertHtml}</div>
   `;
+        const startInput = $("talkDashboardStart");
+        const applyBtn = $("talkDashboardApply");
+        const resetBtn = $("talkDashboardReset");
+        if (applyBtn && startInput) {
+          applyBtn.addEventListener("click", () => setTalkDashboardStart(startInput.value));
+          startInput.addEventListener("change", () => setTalkDashboardStart(startInput.value));
+        }
+        if (resetBtn) resetBtn.addEventListener("click", resetTalkDashboardStart);
       }
       function renderTalkGuide() {
         const items = [
@@ -6021,6 +6538,20 @@
         if (n === 1) return "Mañana";
         return "Faltan " + n + " días";
       }
+      function latestSavedTalk(data) {
+        const history = Array.isArray(data?.talk?.history) ? data.talk.history : [];
+        return history.find((item) => item && (item.examenParticular || item.date || item.notes || item.advice)) || null;
+      }
+      function currentExamenParticular(data) {
+        const latest = latestSavedTalk(data);
+        const fromHistory = (latest?.examenParticular || "").trim();
+        return fromHistory || (data?.talk?.previousPurpose || "").trim();
+      }
+      function currentExamenParticularDate(data) {
+        const latest = latestSavedTalk(data);
+        return latest?.date || data?.talk?.lastCompleted || "";
+      }
+
       function buildTalkSummary(data) {
         const w = analyzeWeakPoints(data);
         const lines = [];
@@ -6029,8 +6560,8 @@
         if (data.talk.place) lines.push("Lugar: " + data.talk.place + ".");
         lines.push("");
         lines.push(
-          "Examen particular anterior: " +
-            (data.talk.previousPurpose || "sin examen particular guardado."),
+          "Examen particular vigente: " +
+            (currentExamenParticular(data) || "sin examen particular guardado."),
         );
         const draft = (data.talk.draftPurpose || "").trim();
         if (draft) {
@@ -6058,21 +6589,120 @@
         );
         return lines.join("\n");
       }
+
+      function setTalkSaveStatus(message) {
+        const el = $("talkSaveStatus");
+        if (!el) return;
+        el.textContent = message || "";
+        el.classList.toggle("ok", !!message);
+        if (message) {
+          clearTimeout(setTalkSaveStatus._timer);
+          setTalkSaveStatus._timer = setTimeout(() => {
+            const current = $("talkSaveStatus");
+            if (current) {
+              current.textContent = "";
+              current.classList.remove("ok");
+            }
+          }, 1800);
+        }
+      }
+      function collectTalkFields(data) {
+        if (!data || !data.talk) return data;
+        if ($("talkNotes")) data.talk.notes = $("talkNotes").value;
+        if ($("newPurpose")) data.talk.draftPurpose = $("newPurpose").value;
+        if ($("talkAdvice")) data.talk.advice = $("talkAdvice").value;
+        return data;
+      }
+      function autosaveTalk() {
+        const data = loadData();
+        collectTalkFields(data);
+        saveData(data);
+      }
+      function talkHistoryDetail(item) {
+        const parts = [];
+        if (item.examenParticular) parts.push("Examen particular: " + item.examenParticular);
+        if (item.notes) parts.push("Materia comentada:\n" + item.notes);
+        if (item.advice) parts.push("Consejos recibidos:\n" + item.advice);
+        return parts.length ? parts.join("\n\n") : "Sin notas guardadas.";
+      }
+      function renderTalkHistory(data) {
+        const box = $("talkHistory");
+        if (!box) return;
+        const history = Array.isArray(data.talk.history) ? data.talk.history : [];
+        if (!history.length) {
+          box.innerHTML = '<div class="talk-history-empty">Aún no hay charlas marcadas como realizadas. Al marcar una charla, quedará guardada aquí en este móvil.</div>';
+          return;
+        }
+        box.innerHTML = history.slice(0, 20).map((item, index) => {
+          const detail = talkHistoryDetail(item);
+          const preview = detail.length > 260 ? detail.slice(0, 260) + "…" : detail;
+          return `<div class="talk-history-item">
+            <div class="talk-history-title">${escapeHtml(prettyIsoDate(item.date || ""))}</div>
+            <div class="talk-history-detail">${escapeHtml(preview)}</div>
+            <div class="talk-history-actions">
+              <button type="button" data-talk-view="${index}">Ver</button>
+              <button type="button" class="light" data-talk-use-last="${index}">Usar</button>
+              <button type="button" class="primary" data-talk-delete="${index}">Eliminar</button>
+            </div>
+          </div>`;
+        }).join("");
+      }
+      function getTalkHistoryItem(index) {
+        const data = loadData();
+        const history = Array.isArray(data.talk.history) ? data.talk.history : [];
+        const item = history[Number(index)];
+        return { data, history, item, index: Number(index) };
+      }
+      function viewTalkHistory(index) {
+        const { item } = getTalkHistoryItem(index);
+        if (!item) return;
+        const text = [
+          prettyIsoDate(item.date || ""),
+          "",
+          talkHistoryDetail(item),
+        ].join("\n");
+        alert(text);
+      }
+      function useTalkHistoryAsLast(index) {
+        const { data, item } = getTalkHistoryItem(index);
+        if (!item) return;
+        data.talk.lastCompleted = item.date || todayISO();
+        if (item.examenParticular) data.talk.previousPurpose = item.examenParticular;
+        saveData(data);
+        render();
+        setTalkSaveStatus("Charla usada como última charla realizada.");
+      }
+      function deleteTalkHistory(index) {
+        const { data, history, item, index: idx } = getTalkHistoryItem(index);
+        if (!item) return;
+        const title = prettyIsoDate(item.date || "");
+        if (!confirm(`¿Eliminar la charla guardada de ${title}?`)) return;
+        history.splice(idx, 1);
+        data.talk.history = history;
+        if (data.talk.lastCompleted === item.date) {
+          data.talk.lastCompleted = history[0]?.date || "";
+        }
+        saveData(data);
+        render();
+        setTalkSaveStatus("Charla eliminada.");
+      }
       function renderTalk(data) {
         setText("talkNextDate", prettyIsoDate(data.talk.date));
         setText("talkNextName", data.talk.name || "Sin nombre configurado");
         setText("talkNextPlace", data.talk.place || "Sin lugar configurado");
         setText("talkNextStatus", talkStatusText(data.talk.date));
+        const vigente = currentExamenParticular(data);
+        const vigenteDate = currentExamenParticularDate(data);
         setText(
           "previousPurpose",
-          data.talk.previousPurpose || "Sin examen particular guardado",
+          vigente || "Sin examen particular guardado",
         );
         setText(
           "lastTalkDate",
-          data.talk.lastCompleted
-            ? "Última charla realizada: " +
-                prettyIsoDate(data.talk.lastCompleted)
-            : "Sin charla realizada guardada",
+          vigenteDate
+            ? "Definido en la última charla guardada: " +
+                prettyIsoDate(vigenteDate)
+            : "Sin charla guardada",
         );
         $("talkNotes").value = data.talk.notes || "";
         $("newPurpose").value = data.talk.draftPurpose || "";
@@ -6081,24 +6711,19 @@
         renderTalkDashboard(data);
         renderWeakPoints(data);
         setText("talkSummary", buildTalkSummary(data));
+        renderTalkHistory(data);
+        renderReflectionHistory();
       }
       function saveTalk() {
         const data = loadData();
-        data.talk.notes = $("talkNotes").value;
-        data.talk.draftPurpose = $("newPurpose").value;
-        data.talk.advice = $("talkAdvice")
-          ? $("talkAdvice").value
-          : data.talk.advice || "";
+        collectTalkFields(data);
         saveData(data);
         render();
+        setTalkSaveStatus("Preparación guardada.");
       }
       function completeTalk() {
         const data = loadData();
-        data.talk.notes = $("talkNotes").value;
-        data.talk.draftPurpose = $("newPurpose").value;
-        data.talk.advice = $("talkAdvice")
-          ? $("talkAdvice").value
-          : data.talk.advice || "";
+        collectTalkFields(data);
         const purpose = (data.talk.draftPurpose || "").trim();
         const record = {
           date: todayISO(),
@@ -6109,6 +6734,14 @@
         data.talk.history = Array.isArray(data.talk.history)
           ? data.talk.history
           : [];
+        const duplicateIndex = data.talk.history.findIndex((item) =>
+          item &&
+          item.date === record.date &&
+          (item.examenParticular || "") === (record.examenParticular || "") &&
+          (item.notes || "") === (record.notes || "") &&
+          (item.advice || "") === (record.advice || "")
+        );
+        if (duplicateIndex >= 0) data.talk.history.splice(duplicateIndex, 1);
         data.talk.history.unshift(record);
         data.talk.history = data.talk.history.slice(0, 20);
         data.talk.lastCompleted = todayISO();
@@ -6122,14 +6755,17 @@
       function allLocalData() {
         const dailyPlan = {};
         const dailyNorms = {};
+        const reflectionNotes = {};
         for (let i = 0; i < localStorage.length; i += 1) {
           const k = localStorage.key(i);
           if (k && k.startsWith("linea_directa_plan_"))
             dailyPlan[k] = readJson(k, {});
           if (k && k.startsWith("linea_directa_normas_"))
             dailyNorms[k] = readJson(k, {});
+          if (k && k.startsWith("linea_directa_reflection_"))
+            reflectionNotes[k] = readJson(k, {});
         }
-        return { dailyPlan, dailyNorms };
+        return { dailyPlan, dailyNorms, reflectionNotes };
       }
       function makeBackup() {
         const extra = allLocalData();
@@ -6141,6 +6777,7 @@
           appData: loadData(),
           dailyPlan: extra.dailyPlan,
           dailyNorms: extra.dailyNorms,
+          reflectionNotes: extra.reflectionNotes,
         };
       }
       function restoreBackup(raw) {
@@ -6156,6 +6793,11 @@
         if (raw.dailyNorms && typeof raw.dailyNorms === "object") {
           Object.entries(raw.dailyNorms).forEach(([k, v]) => {
             if (k.startsWith("linea_directa_normas_")) writeJson(k, v || {});
+          });
+        }
+        if (raw.reflectionNotes && typeof raw.reflectionNotes === "object") {
+          Object.entries(raw.reflectionNotes).forEach(([k, v]) => {
+            if (k.startsWith("linea_directa_reflection_")) writeJson(k, v || {});
           });
         }
       }
@@ -6569,7 +7211,7 @@
         setTimeout(() => {
           if (el)
             el.textContent =
-              "La copia conserva ajustes, charla, lista de San José, plan diario, normas, biblioteca, banda sonora y caché de contenidos online.";
+              "La copia conserva ajustes, charla, lista de San José, plan diario, normas, propósitos de oración y examen general, biblioteca, banda sonora y caché de contenidos online.";
         }, 3500);
       }
       function exportData() {
@@ -6613,7 +7255,8 @@
             k &&
             (k === APP.storeKey ||
               k.startsWith("linea_directa_plan_") ||
-              k.startsWith("linea_directa_normas_"))
+              k.startsWith("linea_directa_normas_") ||
+              k.startsWith("linea_directa_reflection_"))
           )
             keys.push(k);
         }
@@ -6671,6 +7314,7 @@
         safeRender("charla", () => renderTalk(data));
         safeRender("biblioteca", () => renderLibrary(data));
         safeRender("banda sonora", () => renderSoundtrack(data));
+        safeRender("audios integrados", () => prepareIntegratedAudioCards(document));
       }
       function bindEvents() {
         document.addEventListener("click", (event) => {
@@ -6702,6 +7346,11 @@
           const audioToggle = event.target.closest("[data-audio-toggle]");
           if (audioToggle) {
             togglePlanAudio(audioToggle.dataset.audioToggle);
+            return;
+          }
+          const resourceAudioToggle = event.target.closest("[data-resource-audio-toggle]");
+          if (resourceAudioToggle) {
+            toggleResourceAudio(resourceAudioToggle.dataset.resourceAudioToggle);
             return;
           }
           const rosaryNext = event.target.closest("[data-rosary-next]");
@@ -6762,6 +7411,21 @@
             deleteCircleFromHistory(circleDelete.dataset.circleDelete);
             return;
           }
+          const talkView = event.target.closest("[data-talk-view]");
+          if (talkView) {
+            viewTalkHistory(talkView.dataset.talkView);
+            return;
+          }
+          const talkUseLast = event.target.closest("[data-talk-use-last]");
+          if (talkUseLast) {
+            useTalkHistoryAsLast(talkUseLast.dataset.talkUseLast);
+            return;
+          }
+          const talkDelete = event.target.closest("[data-talk-delete]");
+          if (talkDelete) {
+            deleteTalkHistory(talkDelete.dataset.talkDelete);
+            return;
+          }
           const circleStep = event.target.closest("[data-circle-step]");
           if (circleStep) {
             setCircleStep(circleStep.dataset.circleStep);
@@ -6790,6 +7454,13 @@
         document.addEventListener("input", (event) => {
           if (event.target.matches("[data-circle-field], [data-circle-share-message]")) {
             autosaveCircleDraft();
+          }
+          if (event.target.matches("#talkNotes, #newPurpose, #talkAdvice")) {
+            autosaveTalk();
+          }
+          if (event.target.matches("[data-reflection-note]")) {
+            saveReflectionNote(event.target.dataset.reflectionNote, event.target.value);
+            renderReflectionHistory();
           }
         });
         document.addEventListener("change", (event) => {
